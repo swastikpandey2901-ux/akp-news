@@ -1,0 +1,247 @@
+:root {
+  --paper-bg: #f3ede0;
+  --paper-card: #fbf8f1;
+  --paper-dark: #e6dcc8;
+  --ink: #1a1816;
+  --ink-muted: #524b42;
+  --ink-faint: #8c8273;
+  --highlighter: #ffe600;
+  --highlighter-soft: #fff275;
+  --tape-yellow: rgba(246, 224, 94, 0.78);
+  --tape-cyan: rgba(129, 212, 230, 0.75);
+  --tape-pink: rgba(244, 154, 174, 0.78);
+  --tape-kraft: rgba(215, 193, 155, 0.82);
+  --accent-red: #c93b2b;
+  --border-ink: #24201c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper-bg);
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(168, 134, 90, 0.08) 0%, transparent 32%),
+    radial-gradient(circle at 88% 82%, rgba(168, 134, 90, 0.1) 0%, transparent 38%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(26, 24, 22, 0.015) 0px,
+      rgba(26, 24, 22, 0.015) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.font-masthead {
+  font-family: 'UnifrakturMaguntia', Georgia, serif;
+}
+
+.font-display {
+  font-family: 'Oswald', Impact, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.font-mono-zine {
+  font-family: 'Courier Prime', ui-monospace, SFMono-Regular, monospace;
+}
+
+.font-hand {
+  font-family: 'Caveat', cursive;
+}
+
+/* Coffee ring stain decoration */
+.coffee-stain {
+  position: relative;
+}
+
+.coffee-stain::after {
+  content: '';
+  position: fixed;
+  bottom: -40px;
+  right: -30px;
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  border: 6px solid rgba(145, 103, 59, 0.09);
+  box-shadow:
+    inset 0 0 18px rgba(145, 103, 59, 0.07),
+    0 0 12px rgba(145, 103, 59, 0.05);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Masking tape strip */
+.tape-strip {
+  position: absolute;
+  width: 84px;
+  height: 22px;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+  border-left: 2px dashed rgba(0, 0, 0, 0.08);
+  border-right: 2px dashed rgba(0, 0, 0, 0.08);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.tape-yellow {
+  background: var(--tape-yellow);
+}
+.tape-cyan {
+  background: var(--tape-cyan);
+}
+.tape-pink {
+  background: var(--tape-pink);
+}
+.tape-kraft {
+  background: var(--tape-kraft);
+}
+
+/* Corner tape for featured hero */
+.corner-tape-tl {
+  position: absolute;
+  top: -10px;
+  left: -22px;
+  width: 78px;
+  height: 24px;
+  background: var(--tape-kraft);
+  transform: rotate(-32deg);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.16);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.corner-tape-tr {
+  position: absolute;
+  top: -8px;
+  right: -20px;
+  width: 78px;
+  height: 24px;
+  background: var(--tape-kraft);
+  transform: rotate(28deg);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.16);
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Zine card shadow & hover */
+.zine-card {
+  background: var(--paper-card);
+  border: 1.5px solid var(--border-ink);
+  box-shadow: 4px 5px 0px rgba(26, 24, 22, 0.16);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.zine-card:hover {
+  transform: rotate(0deg) translateY(-4px) !important;
+  box-shadow: 7px 9px 0px rgba(26, 24, 22, 0.22);
+}
+
+/* Folder tabs */
+.zine-tab {
+  border: 1.5px solid var(--border-ink);
+  border-bottom: none;
+  background: var(--paper-dark);
+  color: var(--ink);
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.zine-tab:hover {
+  background: var(--paper-card);
+}
+
+.zine-tab-active {
+  background: var(--paper-card);
+  position: relative;
+  top: 1.5px;
+  padding-bottom: 10px;
+  font-weight: 800;
+  box-shadow: 0 -2px 0 var(--highlighter) inset;
+}
+
+/* Marquee ticker */
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: ticker-scroll 28s linear infinite;
+}
+
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+/* Highlighter marker */
+.highlight-twist {
+  background: linear-gradient(104deg, transparent 2%, var(--highlighter) 4%, var(--highlighter) 96%, transparent 98%);
+  padding: 0 8px;
+  display: inline-block;
+}
+
+/* Ink button */
+.btn-ink {
+  background: var(--ink);
+  color: var(--paper-card);
+  border: 1.5px solid var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.btn-ink:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--highlighter);
+}
+
+.btn-highlight {
+  background: var(--highlighter);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.btn-highlight:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.btn-highlight:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--paper-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ink-faint);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-muted);
+}
