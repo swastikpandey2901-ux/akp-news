@@ -11,6 +11,9 @@ import {
   RotateCcw,
   XCircle,
   LogOut,
+  Smartphone,
+  Link2,
+  Phone,
 } from 'lucide-react';
 import { uploadPhoto } from '../services/newsroomApi';
 
@@ -33,12 +36,18 @@ const EMPTY_FORM = {
   tapeColor: 'yellow',
   isFeatured: false,
   isFlyer: false,
+  registrationLink: '',
+  contactNumber: '',
   postedBy: 'AKP Editorial',
 };
 
 export default function AdminPanel({
   events,
   pendingSubmissions,
+  instaSettings,
+  onSaveInstaSettings,
+  tickerLines,
+  onSaveTickerLines,
   onPublishEvent,
   onUpdateEvent,
   onDeleteEvent,
@@ -49,6 +58,15 @@ export default function AdminPanel({
   onLogoutAdmin,
 }) {
   const [form, setForm] = useState(EMPTY_FORM);
+  const [instaForm, setInstaForm] = useState(
+    instaSettings || {
+      handle: '@akp_samachar',
+      profileUrl: 'https://www.instagram.com/akp_samachar?hvrq=MWRwaDYzc3F6cmhjNg==',
+      reelUrl: '',
+      caption: 'Watch our latest campus reel live!',
+    }
+  );
+  const [tickerText, setTickerText] = useState((tickerLines || []).join('\n'));
   const [editingEventId, setEditingEventId] = useState(null);
   const [reviewingSubmissionId, setReviewingSubmissionId] = useState(null);
   const [statusBanner, setStatusBanner] = useState('');
@@ -94,6 +112,8 @@ export default function AdminPanel({
       tapeColor: form.tapeColor,
       isFeatured: form.isFeatured,
       isFlyer: !form.image && form.isFlyer,
+      registrationLink: form.registrationLink.trim(),
+      contactNumber: form.contactNumber.trim(),
       postedBy: form.postedBy.trim() || 'AKP Editorial',
     };
 
@@ -130,6 +150,8 @@ export default function AdminPanel({
       tapeColor: sub.type === 'gossip' ? 'pink' : 'yellow',
       isFeatured: false,
       isFlyer: !sub.image,
+      registrationLink: '',
+      contactNumber: '',
       postedBy: sub.submittedBy ? `Via ${sub.submittedBy}` : 'Campus Tip Line',
     });
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -150,6 +172,8 @@ export default function AdminPanel({
       tapeColor: evt.tapeColor || 'yellow',
       isFeatured: Boolean(evt.isFeatured),
       isFlyer: Boolean(evt.isFlyer),
+      registrationLink: evt.registrationLink || '',
+      contactNumber: evt.contactNumber || '',
       postedBy: evt.postedBy || 'AKP Editorial',
     });
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -247,14 +271,7 @@ export default function AdminPanel({
       )}
 
       {/* Two Column Admin Workspace */}
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
-          gap: 24,
-          alignItems: 'start',
-        }}
-      >
+      <div className="admin-grid">
         {/* LEFT: Post / Edit Event Form */}
         <div
           style={{
@@ -330,7 +347,7 @@ export default function AdminPanel({
               />
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+            <div className="form-grid-2">
               <div>
                 <label style={{ display: 'block', fontSize: 11.5, fontWeight: 700, marginBottom: 3 }}>
                   Category
@@ -346,7 +363,8 @@ export default function AdminPanel({
                     fontSize: 13,
                   }}
                 >
-                  <option value="event">📅 Campus Event</option>
+                  <option value="event">📅 Upcoming Campus Event</option>
+                  <option value="covered">🎬 Previous Covered Event (Our Work)</option>
                   <option value="gossip">🤫 Gossip / Scoop</option>
                   <option value="broadcast">🎙️ Live Broadcast</option>
                 </select>
@@ -375,7 +393,7 @@ export default function AdminPanel({
               </div>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+            <div className="form-grid-2">
               <div>
                 <label style={{ display: 'block', fontSize: 11.5, fontWeight: 700, marginBottom: 3 }}>
                   Date &amp; Time
@@ -435,7 +453,7 @@ export default function AdminPanel({
               />
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+            <div className="form-grid-2">
               <div>
                 <label style={{ display: 'block', fontSize: 11.5, fontWeight: 700, marginBottom: 3 }}>
                   Highlights Strip (optional)
@@ -463,6 +481,64 @@ export default function AdminPanel({
                   value={form.tags}
                   onChange={(e) => setForm({ ...form, tags: e.target.value })}
                   placeholder="#FreeFood #LiveMusic"
+                  style={{
+                    width: '100%',
+                    padding: '8px 10px',
+                    border: '1.5px solid var(--border-ink)',
+                    background: '#fff',
+                    fontSize: 13,
+                  }}
+                />
+              </div>
+            </div>
+
+            {/* Registration Link & Contact Number */}
+            <div className="form-grid-2">
+              <div>
+                <label
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 4,
+                    fontSize: 11.5,
+                    fontWeight: 700,
+                    marginBottom: 3,
+                  }}
+                >
+                  <Link2 size={12} /> Registration / Gallery Link
+                </label>
+                <input
+                  type="url"
+                  value={form.registrationLink}
+                  onChange={(e) => setForm({ ...form, registrationLink: e.target.value })}
+                  placeholder="https://forms.gle/..."
+                  style={{
+                    width: '100%',
+                    padding: '8px 10px',
+                    border: '1.5px solid var(--border-ink)',
+                    background: '#fff',
+                    fontSize: 13,
+                  }}
+                />
+              </div>
+              <div>
+                <label
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 4,
+                    fontSize: 11.5,
+                    fontWeight: 700,
+                    marginBottom: 3,
+                  }}
+                >
+                  <Phone size={12} /> Contact Number (Details)
+                </label>
+                <input
+                  type="tel"
+                  value={form.contactNumber}
+                  onChange={(e) => setForm({ ...form, contactNumber: e.target.value })}
+                  placeholder="+91 98765 43210"
                   style={{
                     width: '100%',
                     padding: '8px 10px',
@@ -606,8 +682,218 @@ export default function AdminPanel({
           </form>
         </div>
 
-        {/* RIGHT: Pending Gossip/Event Queue + Live Posts Manager */}
+        {/* RIGHT: Instagram Phone Controls + Pending Queue + Live Posts */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+          {/* Instagram & Reel Phone Settings */}
+          <div
+            style={{
+              background: 'var(--paper-card)',
+              border: '2px solid var(--border-ink)',
+              padding: 18,
+              boxShadow: '5px 6px 0 rgba(26,24,22,0.16)',
+            }}
+          >
+            <div
+              style={{
+                borderBottom: '1.5px solid var(--border-ink)',
+                paddingBottom: 8,
+                marginBottom: 12,
+              }}
+            >
+              <h3
+                className="font-display"
+                style={{
+                  margin: 0,
+                  fontSize: 19,
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 7,
+                }}
+              >
+                <Smartphone size={18} />
+                INSTAGRAM &amp; REEL PHONE PLAYER
+              </h3>
+            </div>
+
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                onSaveInstaSettings(instaForm);
+                flashStatus('Updated Instagram link & Reel playing in the phone!');
+              }}
+              style={{ display: 'flex', flexDirection: 'column', gap: 9 }}
+            >
+              <div className="form-grid-2">
+                <div>
+                  <label style={{ display: 'block', fontSize: 11, fontWeight: 700, marginBottom: 3 }}>
+                    Instagram Handle
+                  </label>
+                  <input
+                    type="text"
+                    value={instaForm.handle}
+                    onChange={(e) => setInstaForm({ ...instaForm, handle: e.target.value })}
+                    placeholder="@akp.samachar"
+                    style={{
+                      width: '100%',
+                      padding: '7px 9px',
+                      border: '1.5px solid var(--border-ink)',
+                      background: '#fff',
+                      fontSize: 12.5,
+                    }}
+                  />
+                </div>
+                <div>
+                  <label style={{ display: 'block', fontSize: 11, fontWeight: 700, marginBottom: 3 }}>
+                    Instagram Profile URL
+                  </label>
+                  <input
+                    type="url"
+                    value={instaForm.profileUrl}
+                    onChange={(e) => setInstaForm({ ...instaForm, profileUrl: e.target.value })}
+                    placeholder="https://instagram.com/akp.samachar"
+                    style={{
+                      width: '100%',
+                      padding: '7px 9px',
+                      border: '1.5px solid var(--border-ink)',
+                      background: '#fff',
+                      fontSize: 12.5,
+                    }}
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label style={{ display: 'block', fontSize: 11, fontWeight: 700, marginBottom: 3 }}>
+                  Reel Video URL (.mp4 or Instagram Reel link)
+                </label>
+                <input
+                  type="text"
+                  value={instaForm.reelUrl}
+                  onChange={(e) => setInstaForm({ ...instaForm, reelUrl: e.target.value })}
+                  placeholder="https://www.instagram.com/reel/... or video .mp4 URL"
+                  style={{
+                    width: '100%',
+                    padding: '7px 9px',
+                    border: '1.5px solid var(--border-ink)',
+                    background: '#fff',
+                    fontSize: 12.5,
+                    marginBottom: 6,
+                  }}
+                />
+                <label
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 6,
+                    padding: '5px 9px',
+                    border: '1px dashed var(--border-ink)',
+                    background: 'var(--paper-bg)',
+                    fontSize: 11.5,
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                  }}
+                >
+                  <Upload size={13} />
+                  <span>Or Upload Reel Video (.mp4)</span>
+                  <input
+                    type="file"
+                    accept="video/*"
+                    style={{ display: 'none' }}
+                    onChange={async (e) => {
+                      const file = e.target.files?.[0];
+                      if (!file) return;
+                      const url = await uploadPhoto(file);
+                      if (url) {
+                        const updated = { ...instaForm, reelUrl: url };
+                        setInstaForm(updated);
+                        onSaveInstaSettings(updated);
+                        flashStatus('Reel video uploaded & playing in phone!');
+                      }
+                    }}
+                  />
+                </label>
+              </div>
+
+              <button
+                type="submit"
+                className="btn-highlight"
+                style={{ padding: '8px 12px', fontSize: 12.5 }}
+              >
+                Update Phone Reel &amp; Insta Link
+              </button>
+            </form>
+          </div>
+
+          {/* Top Running News Ticker Editor */}
+          <div
+            style={{
+              background: 'var(--paper-card)',
+              border: '2px solid var(--border-ink)',
+              padding: 18,
+              boxShadow: '5px 6px 0 rgba(26,24,22,0.16)',
+            }}
+          >
+            <div
+              style={{
+                borderBottom: '1.5px solid var(--border-ink)',
+                paddingBottom: 8,
+                marginBottom: 12,
+              }}
+            >
+              <h3
+                className="font-display"
+                style={{
+                  margin: 0,
+                  fontSize: 19,
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 7,
+                }}
+              >
+                🔥 TOP RUNNING NEWS TICKER
+              </h3>
+            </div>
+
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                const lines = tickerText
+                  .split('\n')
+                  .map((l) => l.trim())
+                  .filter(Boolean);
+                onSaveTickerLines(lines);
+                flashStatus('Updated top running news ticker!');
+              }}
+              style={{ display: 'flex', flexDirection: 'column', gap: 9 }}
+            >
+              <label style={{ fontSize: 11.5, fontWeight: 700, color: 'var(--ink-muted)' }}>
+                Enter one headline per line (these scroll at the top below the masthead):
+              </label>
+              <textarea
+                rows={4}
+                value={tickerText}
+                onChange={(e) => setTickerText(e.target.value)}
+                placeholder={'Quad Festival Friday 7 PM\nOpen Mic tonight at 8 PM\nNo registration needed!'}
+                className="font-mono-zine"
+                style={{
+                  width: '100%',
+                  padding: '8px 10px',
+                  border: '1.5px solid var(--border-ink)',
+                  background: '#fff',
+                  fontSize: 12.5,
+                  resize: 'vertical',
+                }}
+              />
+              <button
+                type="submit"
+                className="btn-highlight"
+                style={{ padding: '8px 12px', fontSize: 12.5 }}
+              >
+                Update Running Ticker
+              </button>
+            </form>
+          </div>
+
           {/* Pending Queue */}
           <div
             style={{

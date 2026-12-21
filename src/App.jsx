@@ -8,18 +8,25 @@ import AdminLoginModal from './components/AdminLoginModal';
 import SubmitModal from './components/SubmitModal';
 import EventDetailModal from './components/EventDetailModal';
 import TeamSection from './components/TeamSection';
+import InstaPhoneWidget from './components/InstaPhoneWidget';
 import { TICKER_DEFAULTS } from './data/initialData';
 import {
   loadEvents,
   saveEvents,
   loadPendingSubmissions,
   savePendingSubmissions,
+  loadInstaSettings,
+  saveInstaSettings,
+  loadTickerLines,
+  saveTickerLines,
   resetDemoData,
 } from './utils/storage';
 import { isSupabaseConfigured } from './lib/supabase';
 import {
   fetchEvents,
   fetchPendingSubmissions,
+  fetchInstaSettings,
+  saveInstaSettingsRemote,
   createEvent,
   updateEventById,
   deleteEventById,
@@ -36,6 +43,8 @@ export default function App() {
   const [pendingSubmissions, setPendingSubmissions] = useState(() =>
     loadPendingSubmissions()
   );
+  const [instaSettings, setInstaSettings] = useState(() => loadInstaSettings());
+  const [tickerLines, setTickerLines] = useState(() => loadTickerLines());
   const [activeTab, setActiveTab] = useState('scoop');
   const [searchQuery, setSearchQuery] = useState('');
   const [isSubmitOpen, setIsSubmitOpen] = useState(false);
@@ -56,13 +65,15 @@ export default function App() {
     if (!isSupabaseConfigured) return;
     let cancelled = false;
     (async () => {
-      const [remoteEvents, remotePending] = await Promise.all([
+      const [remoteEvents, remotePending, remoteInsta] = await Promise.all([
         fetchEvents(),
         fetchPendingSubmissions(),
+        fetchInstaSettings(),
       ]);
       if (!cancelled) {
         if (remoteEvents.length > 0) setEvents(remoteEvents);
         setPendingSubmissions(remotePending);
+        if (remoteInsta) setInstaSettings(remoteInsta);
       }
     })();
     return () => {
@@ -89,13 +100,16 @@ export default function App() {
 
   const recentFeedEvents = useMemo(() => {
     if (searchQuery.trim()) return filteredEvents;
-    return filteredEvents.filter((e) => e.id !== featuredEvent?.id);
+    return filteredEvents.filter(
+      (e) => e.id !== featuredEvent?.id && e.category !== 'covered'
+    );
   }, [filteredEvents, featuredEvent, searchQuery]);
 
   const tickerItems = useMemo(() => {
+    if (tickerLines && tickerLines.length > 0) return tickerLines;
     const dynamicTitles = events.slice(0, 3).map((e) => `${e.title} (${e.dateTime})`);
     return [...dynamicTitles, ...TICKER_DEFAULTS];
-  }, [events]);
+  }, [events, tickerLines]);
 
   function handleQuickPost({ title, location, dateTime }) {
     const newEvt = {
@@ -193,9 +207,22 @@ export default function App() {
   }
 
   function handleResetDemo() {
-    const { events: resetEvts, pending } = resetDemoData();
+    const { events: resetEvts, pending, insta, ticker } = resetDemoData();
     setEvents(resetEvts);
     setPendingSubmissions(pending);
+    setInstaSettings(insta);
+    setTickerLines(ticker);
+  }
+
+  function handleSaveTickerLines(lines) {
+    setTickerLines(lines);
+    saveTickerLines(lines);
+  }
+
+  function handleSaveInstaSettings(nextSettings) {
+    setInstaSettings(nextSettings);
+    saveInstaSettings(nextSettings);
+    saveInstaSettingsRemote(nextSettings);
   }
 
   return (
@@ -212,6 +239,7 @@ export default function App() {
       />
 
       <main
+        className="main-container"
         style={{
           maxWidth: 1240,
           margin: '0 auto',
@@ -231,16 +259,7 @@ export default function App() {
               />
             )}
 
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'minmax(0, 1fr) 300px',
-                gap: 26,
-                alignItems: 'start',
-                marginTop: 14,
-              }}
-              className="scoop-grid"
-            >
+            <div className="scoop-grid">
               {/* Left: Happening Near You / Recent Events */}
               <div>
                 <div
@@ -307,11 +326,14 @@ export default function App() {
                 )}
               </div>
 
-              {/* Right: Quick Tip Drop + 0% Logins Stamp */}
-              <AdminCorner
-                onQuickPitch={handleVisitorSubmit}
-                onOpenFullSubmit={() => setIsSubmitOpen(true)}
-              />
+              {/* Right: Mobile Phone Reel (Top) + Quick Tip Drop + 0% Logins Stamp */}
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+                <InstaPhoneWidget instaSettings={instaSettings} />
+                <AdminCorner
+                  onQuickPitch={handleVisitorSubmit}
+                  onOpenFullSubmit={() => setIsSubmitOpen(true)}
+                />
+              </div>
             </div>
 
             {/* Crew / Team Section on Front Page */}
@@ -388,11 +410,56 @@ export default function App() {
           </section>
         )}
 
+        {/* VIEW 2B: PREVIOUS COVERED EVENTS (OUR WORK) */}
+        {activeTab === 'covered' && (
+          <section style={{ padding: '24px 0' }}>
+            <div
+              style={{
+                borderBottom: '2px solid var(--border-ink)',
+                paddingBottom: 12,
+                marginBottom: 22,
+              }}
+            >
+              <div
+                className="font-mono-zine"
+                style={{ fontSize: 11, fontWeight: 700, color: 'var(--accent-red)' }}
+              >
+                OUR WORK • PAST CAMPUS COVERAGE &amp; REELS
+              </div>
+              <h2 className="font-display" style={{ margin: '2px 0 0', fontSize: 28 }}>
+                PREVIOUS COVERED EVENTS
+              </h2>
+            </div>
+
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))',
+                gap: 20,
+              }}
+            >
+              {filteredEvents
+                .filter((e) => e.category === 'covered')
+                .map((evt) => (
+                  <EventCard
+                    key={evt.id}
+                    event={evt}
+                    onSelect={setSelectedEvent}
+                  />
+                ))}
+            </div>
+          </section>
+        )}
+
         {/* VIEW 3: ADMIN BULLETIN (Only accessible when logged in) */}
         {activeTab === 'admin' && isAdmin && (
           <AdminPanel
             events={events}
             pendingSubmissions={pendingSubmissions}
+            instaSettings={instaSettings}
+            onSaveInstaSettings={handleSaveInstaSettings}
+            tickerLines={tickerLines}
+            onSaveTickerLines={handleSaveTickerLines}
             onPublishEvent={handlePublishEvent}
             onUpdateEvent={handleUpdateEvent}
             onDeleteEvent={handleDeleteEvent}

@@ -16,18 +16,18 @@ export default function TeamSection() {
         style={{
           display: 'flex',
           alignItems: 'center',
-          gap: 12,
+          gap: 10,
           marginBottom: 18,
+          flexWrap: 'wrap',
         }}
       >
         <h2
           className="font-display"
           style={{
             margin: 0,
-            fontSize: 22,
+            fontSize: 'clamp(1.15rem, 4.5vw, 1.38rem)',
             fontWeight: 700,
             textTransform: 'uppercase',
-            whiteSpace: 'nowrap',
           }}
         >
           MEET THE AKP NEWSROOM CREW

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, MapPin, Calendar, Share2, Check, UserCheck } from 'lucide-react';
+import { X, MapPin, Calendar, Share2, Check, UserCheck, ExternalLink, Phone } from 'lucide-react';
 
 export default function EventDetailModal({ event, onClose }) {
   const [copied, setCopied] = useState(false);
@@ -153,6 +153,60 @@ export default function EventDetailModal({ event, onClose }) {
                 {tag.startsWith('#') ? tag : `#${tag}`}
               </span>
             ))}
+          </div>
+        )}
+
+        {(event.registrationLink || event.contactNumber) && (
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: 10,
+              marginBottom: 16,
+              padding: '10px 12px',
+              background: '#f7f1e3',
+              border: '1.5px dashed var(--border-ink)',
+            }}
+          >
+            {event.registrationLink && (
+              <a
+                href={event.registrationLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-highlight"
+                style={{
+                  padding: '7px 13px',
+                  fontSize: 12.5,
+                  textDecoration: 'none',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 6,
+                }}
+              >
+                <ExternalLink size={14} />
+                {event.category === 'covered' ? 'View Coverage / Reel' : 'Register for Event'}
+              </a>
+            )}
+            {event.contactNumber && (
+              <a
+                href={`tel:${event.contactNumber.replace(/\s+/g, '')}`}
+                style={{
+                  padding: '7px 12px',
+                  fontSize: 12.5,
+                  fontWeight: 700,
+                  background: '#fff',
+                  color: 'var(--ink)',
+                  border: '1.5px solid var(--border-ink)',
+                  textDecoration: 'none',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 6,
+                }}
+              >
+                <Phone size={14} />
+                Contact: {event.contactNumber}
+              </a>
+            )}
           </div>
         )}
 

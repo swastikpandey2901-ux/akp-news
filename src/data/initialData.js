@@ -1,3 +1,10 @@
+export const INITIAL_INSTA_SETTINGS = {
+  handle: '@akp_samachar',
+  profileUrl: 'https://www.instagram.com/akp_samachar?hvrq=MWRwaDYzc3F6cmhjNg==',
+  reelUrl: 'https://www.instagram.com/reel/DhLP97kAG-i/?gwpx=MXg2MnlxbHBnM2R2MQ==',
+  caption: 'Watch our latest campus reel live!',
+};
+
 export const INITIAL_EVENTS = [
   {
     id: 'evt-main-1',
@@ -14,6 +21,8 @@ export const INITIAL_EVENTS = [
     rotation: 0.6,
     isFeatured: true,
     isFlyer: false,
+    registrationLink: '',
+    contactNumber: '+91 98765 43210',
     postedBy: 'AKP Editorial',
     createdAt: '2026-12-18T10:00:00Z',
   },
@@ -88,6 +97,46 @@ export const INITIAL_EVENTS = [
     isFlyer: false,
     postedBy: 'AKP Broadcast Desk',
     createdAt: '2026-12-17T20:00:00Z',
+  },
+  {
+    id: 'cov-1',
+    title: 'ORIENTATION WEEK STREET JAM (COVERED)',
+    category: 'covered',
+    dateTime: 'NOV 2026 • COVERED BY AKP',
+    location: 'Main Gate Amphitheater',
+    highlights: '2.4K VIEWS • 18 INTERVIEWS',
+    description:
+      'Full on-ground coverage by Rabish Raita & Divyansh: rapid-fire fresher interviews, acoustic jam highlights, and best campus food reviews.',
+    tags: ['#AKPCoverage', '#Throwback', '#CampusJam'],
+    image: '/images/open-mic.jpg',
+    tapeColor: 'cyan',
+    rotation: -1.1,
+    isFeatured: false,
+    isFlyer: false,
+    registrationLink: 'https://www.instagram.com/',
+    contactNumber: '',
+    postedBy: 'AKP Coverage Crew',
+    createdAt: '2026-11-15T18:00:00Z',
+  },
+  {
+    id: 'cov-2',
+    title: 'INTER-HOSTEL FOOD CARNIVAL RECAP',
+    category: 'covered',
+    dateTime: 'OCT 2026 • COVERED BY AKP',
+    location: 'Hostel Quad',
+    highlights: 'FULL REEL + PHOTO STORY',
+    description:
+      'Babli Breaking Newz and Aryan captured every sizzling stall, taste-test reaction, and winner trophy celebration.',
+    tags: ['#FoodCarnival', '#CoveredByAKP'],
+    image: '/images/dorm-cookoff.jpg',
+    tapeColor: 'yellow',
+    rotation: 1.2,
+    isFeatured: false,
+    isFlyer: false,
+    registrationLink: 'https://www.instagram.com/',
+    contactNumber: '',
+    postedBy: 'AKP Coverage Crew',
+    createdAt: '2026-10-20T16:00:00Z',
   },
 ];
 

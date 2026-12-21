@@ -18,9 +18,36 @@ CREATE TABLE IF NOT EXISTS public.events (
   rotation REAL NOT NULL DEFAULT -1.0,
   is_featured BOOLEAN NOT NULL DEFAULT FALSE,
   is_flyer BOOLEAN NOT NULL DEFAULT FALSE,
+  registration_link TEXT DEFAULT '',
+  contact_number TEXT DEFAULT '',
   posted_by TEXT DEFAULT 'AKP Editorial',
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+-- If you already created the events table earlier, run:
+-- ALTER TABLE public.events ADD COLUMN IF NOT EXISTS registration_link TEXT DEFAULT '';
+-- ALTER TABLE public.events ADD COLUMN IF NOT EXISTS contact_number TEXT DEFAULT '';
+
+-- Site Settings (Instagram handle, profile URL, featured reel URL)
+CREATE TABLE IF NOT EXISTS public.site_settings (
+  id TEXT PRIMARY KEY,
+  insta_handle TEXT NOT NULL DEFAULT '@akp.samachar',
+  insta_profile_url TEXT NOT NULL DEFAULT 'https://www.instagram.com/',
+  reel_url TEXT NOT NULL DEFAULT '',
+  caption TEXT DEFAULT 'Watch our latest campus reel live!',
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+ALTER TABLE public.site_settings ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Public read site settings"
+  ON public.site_settings FOR SELECT
+  USING (true);
+
+CREATE POLICY "Admin manage site settings"
+  ON public.site_settings FOR ALL
+  USING (true)
+  WITH CHECK (true);
 
 -- 2. Visitor-Submitted Gossip & Event Queue (Moderated by Admin)
 CREATE TABLE IF NOT EXISTS public.pending_submissions (

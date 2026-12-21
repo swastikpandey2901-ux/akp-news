@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { X, Lock, KeyRound } from 'lucide-react';
 
-const ADMIN_PASSCODE = import.meta.env.VITE_ADMIN_PASSCODE || 'akp2024';
+const ADMIN_PASSCODE = import.meta.env.VITE_ADMIN_PASSCODE || 'akp@2026@kpa@6202';
 
 export default function AdminLoginModal({ isOpen, onClose, onSuccess }) {
   const [passcode, setPasscode] = useState('');
@@ -11,12 +11,12 @@ export default function AdminLoginModal({ isOpen, onClose, onSuccess }) {
 
   function handleSubmit(e) {
     e.preventDefault();
-    if (passcode.trim() === ADMIN_PASSCODE || passcode.trim() === 'admin') {
+    if (passcode.trim() === ADMIN_PASSCODE) {
       setError('');
       setPasscode('');
       onSuccess();
     } else {
-      setError('Invalid newsroom passcode. Try "akp2024".');
+      setError('Invalid newsroom passcode.');
     }
   }
 
@@ -165,18 +165,6 @@ export default function AdminLoginModal({ isOpen, onClose, onSuccess }) {
           >
             <Lock size={14} /> Unlock Admin Panel
           </button>
-
-          <div
-            className="font-mono-zine"
-            style={{
-              fontSize: 10.5,
-              color: 'var(--ink-faint)',
-              textAlign: 'center',
-              marginTop: 2,
-            }}
-          >
-            Demo passcode: akp2024
-          </div>
         </form>
       </div>
     </div>

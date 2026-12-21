@@ -8,6 +8,7 @@ import {
   Search,
   X,
   Users,
+  Film,
 } from 'lucide-react';
 
 export default function Masthead({
@@ -23,6 +24,7 @@ export default function Masthead({
   const tabs = [
     { id: 'scoop', label: 'THE RECENT SCOOP', icon: Newspaper },
     { id: 'happenings', label: 'CAMPUS HAPPENINGS', icon: CalendarDays },
+    { id: 'covered', label: 'PREVIOUS COVERED', icon: Film },
     ...(isAdmin
       ? [
           {
@@ -42,20 +44,9 @@ export default function Masthead({
   return (
     <header style={{ borderBottom: '2px solid var(--border-ink)' }}>
       {/* Top Masthead Band */}
-      <div
-        style={{
-          maxWidth: 1240,
-          margin: '0 auto',
-          padding: '18px 20px 12px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: 16,
-          flexWrap: 'wrap',
-        }}
-      >
+      <div className="masthead-top">
         {/* Left Stamps */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+        <div className="masthead-badges-left" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <div
             style={{
               width: 58,
@@ -101,7 +92,7 @@ export default function Masthead({
         </div>
 
         {/* Center Newspaper Title */}
-        <div style={{ textAlign: 'center', flex: '1 1 360px' }}>
+        <div className="masthead-title-center" style={{ textAlign: 'center', flex: '1 1 360px' }}>
           <h1
             className="font-masthead"
             onClick={() => onSelectTab('scoop')}
@@ -134,6 +125,7 @@ export default function Masthead({
 
         {/* Right Live Vibe Sticky Note */}
         <div
+          className="masthead-vibe-right"
           style={{
             position: 'relative',
             background: '#efe3c8',
@@ -191,26 +183,8 @@ export default function Masthead({
       </div>
 
       {/* Navigation Tabs + Search */}
-      <div
-        style={{
-          maxWidth: 1240,
-          margin: '0 auto',
-          padding: '10px 20px 0',
-          display: 'flex',
-          alignItems: 'flex-end',
-          justifyContent: 'space-between',
-          gap: 12,
-          flexWrap: 'wrap',
-        }}
-      >
-        <nav
-          style={{
-            display: 'flex',
-            alignItems: 'flex-end',
-            gap: 6,
-            flexWrap: 'wrap',
-          }}
-        >
+      <div className="masthead-nav-bar">
+        <nav className="nav-tabs-scroll">
           {tabs.map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
@@ -274,6 +248,7 @@ export default function Masthead({
 
         {/* Search Box */}
         <div
+          className="masthead-search-box"
           style={{
             position: 'relative',
             marginBottom: 6,

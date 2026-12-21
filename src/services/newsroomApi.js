@@ -4,6 +4,8 @@ import {
   saveEvents,
   loadPendingSubmissions,
   savePendingSubmissions,
+  loadInstaSettings,
+  saveInstaSettings,
   resetDemoData,
 } from '../utils/storage';
 
@@ -22,6 +24,8 @@ function toEventModel(row) {
     rotation: typeof row.rotation === 'number' ? row.rotation : -1,
     isFeatured: Boolean(row.is_featured),
     isFlyer: Boolean(row.is_flyer),
+    registrationLink: row.registration_link || '',
+    contactNumber: row.contact_number || '',
     postedBy: row.posted_by || 'AKP Editorial',
     createdAt: row.created_at,
   };
@@ -42,6 +46,8 @@ function toEventRow(evt) {
     rotation: typeof evt.rotation === 'number' ? evt.rotation : -1,
     is_featured: Boolean(evt.isFeatured),
     is_flyer: Boolean(evt.isFlyer),
+    registration_link: evt.registrationLink || '',
+    contact_number: evt.contactNumber || '',
     posted_by: evt.postedBy || 'AKP Editorial',
     created_at: evt.createdAt || new Date().toISOString(),
   };
@@ -159,6 +165,8 @@ export async function updateEventById(id, payload) {
         tape_color: payload.tapeColor,
         is_featured: Boolean(payload.isFeatured),
         is_flyer: Boolean(payload.isFlyer),
+        registration_link: payload.registrationLink || '',
+        contact_number: payload.contactNumber || '',
         posted_by: payload.postedBy,
       })
       .eq('id', id);
@@ -228,6 +236,43 @@ export async function deleteSubmissionById(id) {
 export function persistLocalFallback(events, pending) {
   saveEvents(events);
   savePendingSubmissions(pending);
+}
+
+export async function fetchInstaSettings() {
+  if (!isSupabaseConfigured || !supabase) {
+    return loadInstaSettings();
+  }
+
+  const { data, error } = await supabase
+    .from('site_settings')
+    .select('*')
+    .eq('id', 'main')
+    .maybeSingle();
+
+  if (error || !data) {
+    return loadInstaSettings();
+  }
+
+  return {
+    handle: data.insta_handle || '@akp.samachar',
+    profileUrl: data.insta_profile_url || 'https://www.instagram.com/',
+    reelUrl: data.reel_url || '',
+    caption: data.caption || '',
+  };
+}
+
+export async function saveInstaSettingsRemote(settings) {
+  saveInstaSettings(settings);
+  if (isSupabaseConfigured && supabase) {
+    await supabase.from('site_settings').upsert({
+      id: 'main',
+      insta_handle: settings.handle,
+      insta_profile_url: settings.profileUrl,
+      reel_url: settings.reelUrl,
+      caption: settings.caption || '',
+      updated_at: new Date().toISOString(),
+    });
+  }
 }
 
 export function resetLocalDemo() {

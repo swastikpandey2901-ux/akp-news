@@ -3,17 +3,9 @@ import { Flame, MapPin, Clock, Sparkles } from 'lucide-react';
 
 export default function HeroSection({ featuredEvent, onSelectEvent, onOpenSubmit }) {
   return (
-    <section
-      style={{
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(310px, 1fr))',
-        gap: 28,
-        alignItems: 'center',
-        padding: '26px 0 18px',
-      }}
-    >
+    <section className="hero-grid">
       {/* Left Headline Column */}
-      <div style={{ position: 'relative', paddingRight: 12 }}>
+      <div style={{ position: 'relative', paddingRight: 4 }}>
         <h2
           className="font-display"
           style={{
@@ -281,7 +273,7 @@ export default function HeroSection({ featuredEvent, onSelectEvent, onOpenSubmit
 
             {/* Bottom Right Stamp */}
             <div
-              className="font-display"
+              className="font-display hero-dropin-stamp"
               style={{
                 position: 'absolute',
                 right: 10,

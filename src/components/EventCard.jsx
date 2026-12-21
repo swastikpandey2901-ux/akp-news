@@ -217,6 +217,10 @@ export default function EventCard({ event, onSelect }) {
             <>
               <Play size={12} /> Watch / Listen
             </>
+          ) : event.registrationLink ? (
+            <>
+              <MapPin size={12} /> {event.category === 'covered' ? 'View Coverage' : 'Register & Details'}
+            </>
           ) : (
             <>
               <MapPin size={12} /> Map &amp; Details
