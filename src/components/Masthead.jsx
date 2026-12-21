@@ -7,6 +7,7 @@ import {
   Zap,
   Search,
   X,
+  Users,
 } from 'lucide-react';
 
 export default function Masthead({
@@ -33,6 +34,7 @@ export default function Masthead({
         ]
       : []),
     { id: 'broadcast', label: 'LIVE BROADCAST', icon: Mic },
+    { id: 'team', label: 'OUR CREW', icon: Users },
   ];
 
   const tickerText = tickerItems.join('  •  ');
@@ -74,7 +76,7 @@ export default function Masthead({
               EST.
             </span>
             <span style={{ fontSize: 14, fontWeight: 700, lineHeight: 1 }}>
-              2024
+              2026
             </span>
           </div>
 
@@ -105,9 +107,10 @@ export default function Masthead({
             onClick={() => onSelectTab('scoop')}
             style={{
               margin: 0,
-              fontSize: 'clamp(2.2rem, 4.8vw, 3.8rem)',
-              lineHeight: 1,
-              letterSpacing: '0.02em',
+              fontSize: 'clamp(2.1rem, 4.4vw, 3.5rem)',
+              lineHeight: 1.02,
+              fontWeight: 900,
+              letterSpacing: '0.03em',
               cursor: 'pointer',
               color: 'var(--ink)',
             }}

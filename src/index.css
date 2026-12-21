@@ -39,7 +39,8 @@ body {
 }
 
 .font-masthead {
-  font-family: 'UnifrakturMaguntia', Georgia, serif;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 900;
 }
 
 .font-display {

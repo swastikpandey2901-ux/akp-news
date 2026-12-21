@@ -7,6 +7,7 @@ import AdminPanel from './components/AdminPanel';
 import AdminLoginModal from './components/AdminLoginModal';
 import SubmitModal from './components/SubmitModal';
 import EventDetailModal from './components/EventDetailModal';
+import TeamSection from './components/TeamSection';
 import { TICKER_DEFAULTS } from './data/initialData';
 import {
   loadEvents,
@@ -312,6 +313,9 @@ export default function App() {
                 onOpenFullSubmit={() => setIsSubmitOpen(true)}
               />
             </div>
+
+            {/* Crew / Team Section on Front Page */}
+            {!searchQuery.trim() && <TeamSection />}
           </>
         )}
 
@@ -443,6 +447,9 @@ export default function App() {
             </div>
           </section>
         )}
+
+        {/* VIEW 5: OUR CREW */}
+        {activeTab === 'team' && <TeamSection />}
       </main>
 
       <SubmitModal
